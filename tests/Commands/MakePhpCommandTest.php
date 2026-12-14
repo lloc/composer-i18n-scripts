@@ -5,7 +5,7 @@
 
 declare(strict_types=1);
 
-namespace Commands;
+namespace lloc\ComposerI18nScriptsTests\Commands;
 
 use lloc\ComposerI18nScripts\Commands\MakePhpCommand;
 
@@ -14,25 +14,27 @@ use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Console\Application;
 
-#[CoversClass(MakePhpCommand::class)]
+#[CoversClass( MakePhpCommand::class )]
 class MakePhpCommandTest extends TestCase {
 
-    protected Application $application;
+	protected Application $application;
 
-    protected function setUp(): void {
-        $runner = $this->createMock(ShellRunner::class);
-        $runner->method('exec')
-            ->willReturnCallback(function ($cmd, &$output, &$exitCode) {
-                $output = ['Mocked .php generation'];
-                $exitCode = 0;
-            });
+	protected function setUp(): void {
+		$runner = $this->createStub( ShellRunner::class );
+		$runner->method( 'exec' )
+			->willReturnCallback(
+				function ( $cmd, &$output, &$exit_code ) {
+					$output    = array( 'Mocked .php generation' );
+					$exit_code = 0;
+				}
+			);
 
-        $command = new MakePhpCommand($runner);
+		$command = new MakePhpCommand( $runner );
 
-        $this->application = new Application();
-        $this->application->setAutoExit(false); // Important for tests
-        $this->application->add($command);
-    }
+		$this->application = new Application();
+		$this->application->setAutoExit( false ); // Important for tests.
+		$this->application->addCommand( $command );
+	}
 
 	public function testCommandIsRegisteredAndConfigured(): void {
 		$command = $this->application->find( 'i18n:make-php' );

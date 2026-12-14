@@ -16,4 +16,10 @@
     </rule>
     <rule ref="WordPress-Extra"/>
     <rule ref="WordPress-Docs"/>
+
+    <!-- Docblocks on PHPUnit boilerplate add nothing. -->
+    <rule ref="Squiz.Commenting.FileComment.MissingPackageTag"><exclude-pattern>tests/*</exclude-pattern></rule>
+    <rule ref="Squiz.Commenting.ClassComment.Missing"><exclude-pattern>tests/*</exclude-pattern></rule>
+    <rule ref="Squiz.Commenting.FunctionComment.Missing"><exclude-pattern>tests/*</exclude-pattern></rule>
+    <rule ref="Squiz.Commenting.VariableComment.Missing"><exclude-pattern>tests/*</exclude-pattern></rule>
 </ruleset>
