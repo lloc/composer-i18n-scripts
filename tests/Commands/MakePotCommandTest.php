@@ -20,20 +20,20 @@ class MakePotCommandTest extends TestCase {
 	protected Application $application;
 
 	protected function setUp(): void {
-		$runner = $this->createMock( ShellRunner::class );
+		$runner = $this->createStub( ShellRunner::class );
 		$runner->method( 'exec' )
 			->willReturnCallback(
-				function ( $cmd, &$output, &$exitCode ) {
-					$output   = array( 'Mocked .pot generation' );
-					$exitCode = 0;
+				function ( $cmd, &$output, &$exit_code ) {
+					$output    = array( 'Mocked .pot generation' );
+					$exit_code = 0;
 				}
 			);
 
 		$command = new MakePotCommand( $runner );
 
 		$this->application = new Application();
-		$this->application->setAutoExit( false ); // Important for tests
-		$this->application->add( $command );
+		$this->application->setAutoExit( false ); // Important for tests.
+		$this->application->addCommand( $command );
 	}
 
 	public function testCommandIsRegisteredAndConfigured(): void {
