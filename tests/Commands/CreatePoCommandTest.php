@@ -14,25 +14,27 @@ use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Console\Application;
 
-#[CoversClass(CreatePoCommand::class)]
+#[CoversClass( CreatePoCommand::class )]
 class CreatePoCommandTest extends TestCase {
 
-    protected Application $application;
+	protected Application $application;
 
-    protected function setUp(): void {
-        $runner = $this->createMock(ShellRunner::class);
-        $runner->method('exec')
-            ->willReturnCallback(function ($cmd, &$output, &$exitCode) {
-                $output = ['Mocked .po creation'];
-                $exitCode = 0;
-            });
+	protected function setUp(): void {
+		$runner = $this->createMock( ShellRunner::class );
+		$runner->method( 'exec' )
+			->willReturnCallback(
+				function ( $cmd, &$output, &$exitCode ) {
+					$output   = array( 'Mocked .po creation' );
+					$exitCode = 0;
+				}
+			);
 
-        $command = new CreatePoCommand($runner);
+		$command = new CreatePoCommand( $runner );
 
-        $this->application = new Application();
-        $this->application->setAutoExit(false); // Important for tests
-        $this->application->add($command);
-    }
+		$this->application = new Application();
+		$this->application->setAutoExit( false ); // Important for tests
+		$this->application->add( $command );
+	}
 
 	public function testCommandIsRegisteredAndConfigured(): void {
 		$command = $this->application->find( 'i18n:create-po' );

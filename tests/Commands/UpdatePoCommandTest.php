@@ -13,25 +13,27 @@ use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Console\Application;
 
-#[CoversClass(UpdatePoCommand::class)]
+#[CoversClass( UpdatePoCommand::class )]
 class UpdatePoCommandTest extends TestCase {
 
-    protected Application $application;
+	protected Application $application;
 
-    protected function setUp(): void {
-        $runner = $this->createMock(ShellRunner::class);
-        $runner->method('exec')
-            ->willReturnCallback(function ($cmd, &$output, &$exitCode) {
-                $output = ['Mocked .po update'];
-                $exitCode = 0;
-            });
+	protected function setUp(): void {
+		$runner = $this->createMock( ShellRunner::class );
+		$runner->method( 'exec' )
+			->willReturnCallback(
+				function ( $cmd, &$output, &$exitCode ) {
+					$output   = array( 'Mocked .po update' );
+					$exitCode = 0;
+				}
+			);
 
-        $command = new UpdatePoCommand($runner);
+		$command = new UpdatePoCommand( $runner );
 
-        $this->application = new Application();
-        $this->application->setAutoExit(false); // Important for tests
-        $this->application->add($command);
-    }
+		$this->application = new Application();
+		$this->application->setAutoExit( false ); // Important for tests
+		$this->application->add( $command );
+	}
 
 	public function testCommandIsRegisteredAndConfigured(): void {
 		$command = $this->application->find( 'i18n:update-po' );

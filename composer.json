@@ -29,7 +29,7 @@
     },
     "require": {
         "composer-plugin-api": "^2.6",
-        "wp-cli/wp-cli-bundle": "^2.12@dev"
+        "wp-cli/wp-cli-bundle": "^2.12 || ^3"
     },
     "require-dev": {
         "composer/composer": "^2.8",

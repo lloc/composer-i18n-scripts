@@ -29,15 +29,15 @@ class CommandProvider implements CommandProviderCapability {
 	 * @return BaseCommand[] An array of custom commands.
 	 */
 	public function getCommands(): array {
-        $runner = new ShellRunner();
+		$runner = new ShellRunner();
 
 		return array(
-			new CreatePoCommand($runner),
-			new MakeJsonCommand($runner),
-			new MakeMoCommand($runner),
-			new MakePhpCommand($runner),
-			new MakePotCommand($runner),
-			new UpdatePoCommand($runner),
+			new CreatePoCommand( $runner ),
+			new MakeJsonCommand( $runner ),
+			new MakeMoCommand( $runner ),
+			new MakePhpCommand( $runner ),
+			new MakePotCommand( $runner ),
+			new UpdatePoCommand( $runner ),
 		);
 	}
 }

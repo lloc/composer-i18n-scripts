@@ -17,7 +17,7 @@ class ShellRunner {
 	/**
 	 * Executes a shell command.
 	 *
-	 * @param string    $command The command to execute.
+	 * @param string   $command The command to execute.
 	 * @param string[] $output The output in an array.
 	 * @param int      $result_code The result code of the command execution.
 	 * @return void
